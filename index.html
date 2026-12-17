@@ -55,6 +55,21 @@
 (async function () {
   const grid = document.getElementById('books');
   if (!grid) return;
+  // Az eredeti, kézzel írt kártyák: csak akkor töröljük őket,
+  // ha ugyanaz a könyv már megérkezett a Pages CMS-ből.
+  const staticCards = [...grid.querySelectorAll(':scope > .card')];
+  function normalizedTitle(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('hu').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function isSameBook(oldTitle, newTitle) {
+    const oldName = normalizedTitle(oldTitle);
+    const newName = normalizedTitle(newTitle);
+    if (!oldName || !newName) return false;
+    if (oldName === newName) return true;
+    // A Csőri Krónikái régi gyűjtőkártyáját az I. kötet helyettesíti.
+    return oldName === 'csori kronikai' && newName.startsWith('csori kronikai ');
+  }
   const repo = 'serespeter92-maker/mesek-es-legendak';
   const base = 'https://raw.githubusercontent.com/' + repo + '/main/';
   const api = 'https://api.github.com/repos/' + repo + '/contents/books?ref=main';
@@ -115,6 +130,11 @@
       const note = document.createElement('span'); note.className = 'note'; note.textContent = 'Rendelés hamarosan'; content.append(note);
     }
     card.append(cover, content);
+    for (const oldCard of staticCards) {
+      if (oldCard.isConnected && isSameBook(oldCard.querySelector('h3')?.textContent, book.title)) {
+        oldCard.remove();
+      }
+    }
     grid.prepend(card);
     return card;
   }
@@ -133,15 +153,7 @@
     }));
     let added = 0;
     for (const book of books) if (addBook(book)) added++;
-    if (added) {
-      // A régi, kézzel beírt Csőri-kártyát eltávolítjuk, ha az új CMS-változat szerepel.
-      if (books.some(b => b && b.published !== false && /csőri krónikái/i.test(b.title || ''))) {
-        const old = [...grid.querySelectorAll('.card')].find(el =>
-          !el.querySelector('img') && el.querySelector('h3')?.textContent?.trim() === 'Csőri Krónikái');
-        if (old) old.remove();
-      }
-      status.remove();
-    } else status.remove();
+    status.remove();
     // Az éppen aktív műfajszűrő alkalmazása az új kártyákra is.
     const active = document.querySelector('.filter.active');
     if (active && active.dataset.filter !== 'all') {

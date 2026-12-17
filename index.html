@@ -1,6 +1,38 @@
+```
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Péter Csontos Šereš könyvei, meséi, fantasy történetei és hangoskönyvei."><title>Mesék és Legendák | Péter Csontos Šereš</title><style>
 :root{--bg:#0b1118;--panel:#17212b;--gold:#e4bd70;--text:#f7f1e7;--muted:#b7c1c9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 0%,#53412655,transparent 50%);z-index:-1}a{color:inherit}header{position:sticky;top:0;background:#0b1118ec;backdrop-filter:blur(12px);border-bottom:1px solid #e4bd7038;z-index:5}.wrap{max-width:1180px;margin:auto;padding:0 24px}.bar{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:76px}.brand{font-family:Georgia,serif;color:var(--gold);font-size:1.2rem;text-decoration:none;font-weight:bold}nav{display:flex;gap:19px;flex-wrap:wrap}nav a{text-decoration:none;color:#eee;font-size:.92rem}nav a:hover{color:var(--gold)}.hero{padding:105px 0 110px;text-align:center;background:linear-gradient(180deg,#1d273580,#0b1118),radial-gradient(ellipse at center,#7a573955,transparent 60%)}.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-size:.77rem}.hero h1{font-family:Georgia,serif;font-size:clamp(3.2rem,8vw,6.6rem);line-height:1.05;margin:18px 0;color:#f8e6bf}.hero p{font-size:1.15rem;color:#d9dce1;max-width:670px;margin:0 auto 28px}.btn{display:inline-block;padding:12px 21px;border-radius:6px;background:var(--gold);color:#111820;text-decoration:none;font-weight:750;border:1px solid var(--gold);cursor:pointer}.btn.alt{background:transparent;color:var(--gold)}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}section{padding:70px 0}.section-title{font:2.5rem Georgia,serif;color:#f2d6a1;margin:0 0 12px}.lead{color:var(--muted);max-width:770px;margin:0 0 30px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid #776340;background:#16202a;color:#eee;padding:9px 14px;border-radius:30px;cursor:pointer}.filter.active{background:var(--gold);color:#101820}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}.card{background:linear-gradient(150deg,#1b2834,#111922);border:1px solid #9c80534f;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.cover{height:210px;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 70% 20%,#b58a4933,transparent 45%),linear-gradient(140deg,#293b48,#131a24);border-bottom:1px solid #b48b4b55}.cover span{font:1.6rem Georgia,serif;color:#efd7a7;text-shadow:0 2px 6px #000}.card-content{padding:20px;display:flex;flex:1;flex-direction:column}.tag{color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.card h3{font:1.4rem Georgia,serif;margin:8px 0}.card p{color:#c5cbd1;font-size:.93rem;flex:1}.card .btn{align-self:flex-start;font-size:.9rem}.note{font-size:.82rem;color:#aab3bb}.band{background:#121c25;border-top:1px solid #d5aa5b33;border-bottom:1px solid #d5aa5b33}.about{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}.monogram{min-height:270px;border:1px solid #bfa26c6e;display:grid;place-items:center;font:6rem Georgia,serif;color:var(--gold);background:linear-gradient(135deg,#29323a,#12181e)}footer{padding:35px 0;color:#aab5bf;border-top:1px solid #e4bd7033;font-size:.9rem}.footer-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}@media(max-width:720px){.bar{align-items:flex-start;flex-direction:column;padding:17px 0}nav{gap:12px}.hero{padding:70px 0}.about{grid-template-columns:1fr}section{padding:50px 0}}
+</style><style id="book-cover-fix">
+/* A borito kulon blokkban, a teljes kep lathato; a szoveg csak alatta jelenik meg. */
+#books .card .cover:has(img){
+  height:auto !important;
+  aspect-ratio:3 / 4;
+  min-height:0;
+  padding:0 !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#101923;
+}
+#books .card .cover img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-fit:contain !important;
+  object-position:center;
+}
+#books .card .card-content{position:relative;z-index:1;background:linear-gradient(150deg,#1b2834,#111922)}
+#books .card .description{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  overflow:hidden;
+  white-space:normal;
+  margin:12px 0 18px;
+}
 </style><style id="cms-style">.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:has(img){padding:0}.cms-status{color:#b7c1c9;font-size:.88rem;margin:10px 0}.card .price{font-weight:750;color:#e4bd70;margin:0 0 14px}.card .description{white-space:pre-line}</style></head><body><header><div class="wrap bar"><a class="brand" href="#home">✦ MESÉK ÉS LEGENDÁK</a><nav aria-label="Fő navigáció"><a href="#konyvek">Könyveim</a><a href="#hangoskonyvek">Hangoskönyvek</a><a href="#szerzo">Az íróról</a><a href="#kapcsolat">Kapcsolat</a></nav></div></header><main><div class="hero" id="home"><div class="wrap"><div class="eyebrow">Péter Csontos Šereš • Írói világok</div><h1>Mesék és<br>Legendák</h1><p>Minden könyv egy új világ. Minden történet egy új élet. Fedezd fel a gyermekmeséket, a kalandokat és a sötét fantasy birodalmait.</p><div class="actions"><a class="btn" href="#konyvek">Felfedezem a könyveket</a><a class="btn alt" href="#hangoskonyvek">🎧 Hangoskönyvek</a></div></div></div><section id="konyvek"><div class="wrap"><h2 class="section-title">A könyveim világa</h2><p class="lead">Történetek kicsiknek és nagyoknak. Válassz műfajt, és találj rá a következő kalandodra.</p><div class="filters"><button class="filter active" data-filter="all">Összes</button><button class="filter" data-filter="mese">Mesék</button><button class="filter" data-filter="fantasy">Fantasy és kaland</button><button class="filter" data-filter="sotet">Thriller és horror</button></div><div class="grid" id="books">
 <article class="card" data-type="mese"><div class="cover"><span>Csőri Krónikái<br>I–II.</span></div><div class="card-content"><span class="tag">Gyermekmese</span><h3>Csőri Krónikái</h3><p>Vidám szereplők, meglepetések és kalandok a mesék világában.</p><a class="btn" href="#hangoskonyvek">Hallgass bele a világába →</a></div></article>
 <article class="card" data-type="mese"><div class="cover"><span>Mangó<br>– Egy legenda születése</span></div><div class="card-content"><span class="tag">Mese • Kaland</span><h3>Mangó – Egy legenda születése</h3><p>Ismerd meg Mangó történetét.</p><span class="note">Vásárlási link hamarosan</span></div></article>
@@ -117,3 +149,4 @@
 })();
 </script>
 </body></html>
+```

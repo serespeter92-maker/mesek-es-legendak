@@ -1,4 +1,4 @@
-.pages.ymlmedia:
+media:
   input: images
   output: /images
 
@@ -13,24 +13,32 @@ content:
         label: Könyv címe
         type: string
         required: true
+
       - name: author
         label: Szerző
         type: string
+
       - name: description
         label: Könyvajánló
         type: text
+
       - name: cover
         label: Könyvborító
         type: image
+
       - name: price
         label: Ár (EUR)
         type: number
+
       - name: payhip
         label: Vásárlási link
         type: string
+
       - name: category
         label: Műfaj
         type: string
+
       - name: published
         label: Megjelenhet a weboldalon
         type: boolean
+        default: true

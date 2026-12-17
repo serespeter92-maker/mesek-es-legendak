@@ -1,0 +1,36 @@
+.pages.ymlmedia:
+  input: images
+  output: /images
+
+content:
+  - name: books
+    label: Könyveim
+    type: collection
+    path: books
+    format: json
+    fields:
+      - name: title
+        label: Könyv címe
+        type: string
+        required: true
+      - name: author
+        label: Szerző
+        type: string
+      - name: description
+        label: Könyvajánló
+        type: text
+      - name: cover
+        label: Könyvborító
+        type: image
+      - name: price
+        label: Ár (EUR)
+        type: number
+      - name: payhip
+        label: Vásárlási link
+        type: string
+      - name: category
+        label: Műfaj
+        type: string
+      - name: published
+        label: Megjelenhet a weboldalon
+        type: boolean
